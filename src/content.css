@@ -1,0 +1,14 @@
+.xgif-dl-host {
+  position: absolute !important;
+  top: 8px !important;
+  inset-inline-start: 8px !important;
+  z-index: 30 !important;
+  width: max-content !important;
+  height: max-content !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+  line-height: 0 !important;
+}
