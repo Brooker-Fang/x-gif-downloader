@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  width: 320px;
+  width: 360px;
   padding: 16px;
   font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
   background: #ffffff;
@@ -24,14 +24,28 @@ h1 {
 }
 
 header p,
-.note {
+.note,
+.zh {
   margin: 0;
   color: #536471;
+}
+
+.zh {
+  display: block;
+  margin-top: 2px;
 }
 
 ol {
   margin: 0 0 12px;
   padding-left: 18px;
+}
+
+li {
+  margin: 0 0 10px;
+}
+
+li:last-child {
+  margin-bottom: 0;
 }
 
 code {
@@ -46,7 +60,8 @@ code {
   }
 
   header p,
-  .note {
+  .note,
+  .zh {
     color: #8b98a5;
   }
 }

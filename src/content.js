@@ -203,9 +203,9 @@
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.state = "idle";
-    button.title = "把这个 GIF 保存为真正的 .gif 文件";
-    button.innerHTML = ICON + '<span data-label>下载 GIF</span>';
-    button.setAttribute("aria-label", "下载 GIF");
+    button.title = "Save this GIF as a real .gif file / 把这个 GIF 保存为真正的 .gif 文件";
+    button.innerHTML = ICON + '<span data-label>Download GIF</span>';
+    button.setAttribute("aria-label", "Download GIF");
     shadow.append(style, button);
 
     const stop = (event) => {
@@ -238,13 +238,13 @@
       catalog: catalog,
     });
     if (!resolved) {
-      setState(host, "error", "未找到地址");
+      setState(host, "error", "No video URL");
       return;
     }
     const requestId = crypto.randomUUID();
     host.dataset.requestId = requestId;
     hostsByRequest.set(requestId, host);
-    setState(host, "busy", "准备中…");
+    setState(host, "busy", "Downloading");
     try {
       await chrome.runtime.sendMessage({
         type: "XGIF_CONVERT",
@@ -254,7 +254,7 @@
       });
     } catch (_error) {
       hostsByRequest.delete(requestId);
-      setState(host, "error", "扩展未响应");
+      setState(host, "error", "Extension unavailable");
     }
   }
 
@@ -265,8 +265,8 @@
     const busy = state === "busy";
     host.dataset.busy = busy ? "1" : "0";
     button.dataset.state = state || "idle";
-    label.textContent = text || "下载 GIF";
-    button.setAttribute("aria-label", text || "下载 GIF");
+    label.textContent = text || "Download GIF";
+    button.setAttribute("aria-label", text || "Download GIF");
     const icon = button.querySelector("svg, .xgif-spin");
     const wantSpinner = busy;
     const hasSpinner = Boolean(button.querySelector(".xgif-spin"));
@@ -284,8 +284,8 @@
         if (label.textContent !== snapshot) return;
         host.dataset.busy = "0";
         button.dataset.state = "idle";
-        label.textContent = "下载 GIF";
-        button.setAttribute("aria-label", "下载 GIF");
+        label.textContent = "Download GIF";
+        button.setAttribute("aria-label", "Download GIF");
         const spin = button.querySelector(".xgif-spin");
         if (spin) spin.remove();
         if (!button.querySelector("svg")) button.insertAdjacentHTML("afterbegin", ICON);
