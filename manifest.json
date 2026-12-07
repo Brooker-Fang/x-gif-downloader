@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "X GIF Downloader",
   "version": "1.0.0",
-  "description": "在 X（Twitter）上把循环 GIF 保存为真正的 .gif 文件。转换在本地完成。",
+  "description": "Save X GIFs as real .gif files locally. 在 X 上把 GIF 存成真正的 .gif，本地转换。",
   "minimum_chrome_version": "111",
   "permissions": ["downloads", "offscreen", "scripting"],
   "host_permissions": [

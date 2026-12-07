@@ -89,20 +89,20 @@ async function runJob(message, tabId) {
   const filenameBase = sanitizeId(message.filenameBase);
   const candidates = uniqueAllowed(message.candidates);
   if (!requestId || !candidates.length) {
-    notify(tabId, requestId, "error", "未找到地址");
+    notify(tabId, requestId, "error", "No video URL");
     return;
   }
 
-  notify(tabId, requestId, "busy", "下载视频…");
+  notify(tabId, requestId, "busy", "Downloading");
   try {
     const result = await convertInOffscreen(requestId, candidates, (progress) => {
       const pct = Math.max(0, Math.min(100, Math.round((progress.ratio || 0) * 100)));
-      const label = progress.phase === "encode" ? "生成 GIF" : progress.phase === "download" ? "下载视频" : "解码中";
+      const label = progress.phase === "encode" ? "Making GIF" : progress.phase === "download" ? "Downloading" : "Decoding";
       notify(tabId, requestId, "busy", label + " " + pct + "%");
     });
     const extension = result.fallback ? "mp4" : "gif";
     await downloadBase64(result.base64, "X-GIF/" + filenameBase + "." + extension, result.mime, result.blobUrl);
-    notify(tabId, requestId, result.fallback ? "fallback" : "ok", result.fallback ? "已保存 MP4" : "已保存 GIF");
+    notify(tabId, requestId, result.fallback ? "fallback" : "ok", result.fallback ? "Saved MP4" : "Saved GIF");
   } catch (error) {
     console.log("X GIF failed: " + (error && error.message ? error.message : error));
     notify(tabId, requestId, "error", friendlyError(error));
@@ -248,9 +248,26 @@ function waitUntilDownloaded(downloadId) {
 }
 
 function friendlyError(error) {
-  const text = error && error.message ? error.message : "保存失败";
-  if (/^[A-Z0-9_]+$/.test(text)) return "保存失败";
-  if (text.length > 40) return "保存失败";
+  const text = error && error.message ? error.message : "Save failed";
+  const known = {
+    "未找到地址": "No video URL",
+    "视频下载失败": "Download failed",
+    "文件过大": "File too large",
+    "文件大小异常": "File size is invalid",
+    "不是 MP4": "Not an MP4",
+    "转换失败": "Conversion failed",
+    "转换超时": "Timed out",
+    "转换页面没有就绪": "Converter not ready",
+    "转换页面已关闭": "Converter closed",
+    "没有可保存的数据": "Nothing to save",
+    "GIF 数据无效": "Invalid GIF",
+    "保存超时": "Save timed out",
+    "保存失败": "Save failed",
+  };
+  if (known[text]) return known[text];
+  if (/^HTTP \d+$/.test(text)) return "Download failed";
+  if (/^[A-Z0-9_]+$/.test(text)) return "Save failed";
+  if (/[\u3400-\u9fff]/.test(text) || text.length > 40) return "Save failed";
   return text;
 }
 
